@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EzQ · 从菜单栏批量退出 Mac 应用</title>
+<meta name="description" content="EazyQuit 是一款轻巧的 macOS 菜单栏工具。多选应用，逐个正常退出，遇到保存提示会等待。">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><img src="icon.png" alt="">EzQ</a><nav><a href="https://2h3ngy4n.space/">主站</a><a href="https://aieyes.2h3ngy4n.space/zh-CN/">Aieyes</a><a href="https://github.com/JesmonX/EzQ">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="tag">EAZYQUIT　/　MACOS</div>
+<h1>多选应用，<span>从容退出。</span></h1>
+<p>点开菜单栏的 Q，勾选想退出的应用。<br>EzQ 逐个请求正常退出，遇到保存提示就等你处理。</p>
+<a class="cta" href="https://github.com/JesmonX/EzQ/releases/download/v1.2.0/EzQ-1.2.0-universal.zip"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 EzQ <small>v1.2.0</small></a>
+<div class="fine">macOS 14+　·　Intel / Apple Silicon　·　<a href="#install">未公证，查看安装说明</a></div>
+</section>
+<section aria-label="退出流程对比">
+<div class="pair">
+<article><h2>程序坞 <span>逐个右键退出</span></h2><div class="screen" id="before"></div></article>
+<article><h2><img src="icon.png" alt="">EzQ <span>多选后统一确认</span></h2><div class="screen" id="after"></div></article>
+</div>
+<div class="controls"><span>流程模拟 · 动画速度仅作示意</span><button id="pause">暂停</button><button id="restart">↻ 重播</button></div>
+</section>
+<section class="notes" id="install">
+<div><h3>重要内容，记得先保存</h3>应用自行决定是否提示保存。取消退出后，点开 EzQ 可跳过它或停止队列。已发出的请求无法撤回，EzQ 不会强制退出。</div>
+<div><h3>首次安装</h3>解压后将 EzQ 拖入「应用程序」，打开后在菜单栏找到 Q。当前版本仅有本地签名，系统可能阻止打开。可在 <a href="https://github.com/JesmonX/EzQ/releases/latest">发布页</a> 核对校验值，或从源码构建。</div>
+</section>
+</main><footer><a href="https://2h3ngy4n.space/">← 2h3ngy4n</a><a href="https://github.com/JesmonX/EzQ/issues">反馈问题 ↗</a></footer>
+<script src="demo.js"></script></html>
