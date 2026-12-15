@@ -1,6 +1,6 @@
 *.app/
 *.zip
 Icon.iconset/
-Icon.png
+/Icon.png
 SHA256SUMS
 .DS_Store
