@@ -9,7 +9,7 @@ function setup(id) {
   const el = $(id)
   el.setAttribute('aria-hidden','true')
   el.innerHTML = '<div class="bar"><b>桌面　 文件　 编辑</b>'+
-    (id==='after'?'<img src="icon.png" alt="">':'')+'◒　▰　10:24</div>'+
+    (id==='after'?'<img src="icon.png?v=121" alt="">':'')+'◒　▰　10:24</div>'+
     '<div class="dock">'+apps.map(tile).join('')+'</div><div class="layer"></div>'+
     '<svg class="cursor" viewBox="0 0 24 28"><path d="M2 2L3 24L9 18L14 27L19 24L14 15L22 14Z" fill="#101322" stroke="white" stroke-width="2"/></svg>'
   return {layer:el.querySelector('.layer'),tiles:el.querySelectorAll('.dock .tile'),
