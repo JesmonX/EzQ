@@ -14,12 +14,38 @@ final class QuitQueue: ObservableObject {
     private var failed = [String]()
     private var timer: Timer?
 
-    func eligible(_ app: App) -> Bool {
-        app.activationPolicy == .regular && !app.isTerminated &&
-        app.processIdentifier != App.current.processIdentifier &&
-        app.bundleIdentifier != "com.apple.finder" &&
-        app.bundleIdentifier != App.current.bundleIdentifier
+    enum Page: String, CaseIterable {
+        case foreground = "前台应用"
+        case background = "后台应用"
     }
+    @Published var page: Page = .foreground {
+        didSet {
+            if page != oldValue {
+                selected.removeAll()
+                summary = ""
+                refresh()
+            }
+        }
+    }
+
+    func category(_ app: App) -> Page? {
+        guard !app.isTerminated, app.processIdentifier != App.current.processIdentifier,
+              app.bundleIdentifier != "com.apple.finder",
+              app.bundleIdentifier != App.current.bundleIdentifier else { return nil }
+        if app.activationPolicy == .regular { return .foreground }
+        guard app.activationPolicy == .accessory,
+              let url = app.bundleURL?.resolvingSymlinksInPath(),
+              url.pathExtension.lowercased() == "app",
+              !(app.bundleIdentifier ?? "").hasPrefix("com.apple."),
+              !url.path.hasPrefix("/System/"), !url.path.hasPrefix("/Library/"),
+              !url.path.hasPrefix(NSHomeDirectory() + "/Library/"),
+              !url.pathComponents.contains(where: { $0.hasPrefix(".") || $0 == "Contents" }),
+              !url.deletingLastPathComponent().pathComponents.contains(where: { $0.lowercased().hasSuffix(".app") })
+        else { return nil }
+        return .background
+    }
+
+    func eligible(_ app: App) -> Bool { category(app) == page }
 
     func refresh() {
         let list = NSWorkspace.shared.runningApplications.filter { eligible($0) }

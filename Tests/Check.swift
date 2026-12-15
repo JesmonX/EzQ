@@ -14,6 +14,7 @@ import AppKit
         }
         let a = try await launch("Cancel")
         let b = try await launch("Accept")
+        let tray = try await launch("Tray")
         try await Task.sleep(for:.seconds(1))
         q.refresh()
         print("Detected",q.apps.count,"fixtures",q.apps.contains(a),q.apps.contains(b))
@@ -29,6 +30,16 @@ import AppKit
         q.start([a])
         try await Task.sleep(for:.seconds(2))
         precondition(a.isTerminated && q.waiting == nil)
-        print("PASS")
+        precondition(!q.apps.contains(tray))
+        q.page = .background
+        precondition(q.apps.contains(tray))
+        q.selected.insert(tray)
+        q.page = .foreground
+        precondition(q.selected.isEmpty && !q.apps.contains(tray))
+        q.page = .background
+        q.start([tray])
+        try await Task.sleep(for:.seconds(2))
+        precondition(tray.isTerminated && q.waiting == nil)
+        print("PASS foreground, background, selection isolation")
     }
 }
