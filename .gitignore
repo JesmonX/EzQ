@@ -1,0 +1,6 @@
+*.app/
+*.zip
+Icon.iconset/
+Icon.png
+SHA256SUMS
+.DS_Store
